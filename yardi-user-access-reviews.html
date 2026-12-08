@@ -209,9 +209,9 @@
 
 <article class="article-wrap">
 
-  <p class="lead-para">The request usually arrives a few weeks before fieldwork: the external auditor wants a list of every Yardi user, what each one can do, and evidence that someone reviewed that list during the year. For many property finance teams, that is the first time anyone has looked at the full picture since go-live.</p>
+  <p class="lead-para">The request usually arrives a few weeks before fieldwork: the external auditor wants a list of every Yardi user, what each one can do, and evidence that someone reviewed that list during the year. For some property finance teams, that is the first time anyone has looked at the full picture since go-live.</p>
 
-  <p>What they find is rarely dramatic. An accounts payable clerk who can also set up vendors. A property manager who left eighteen months ago but still has an active login. A "temporary" administrator role granted during a migration weekend and never removed. Voyager's role-based security is more than capable of preventing every one of these. The gaps open when access is granted quickly and reviewed slowly, or not at all. The five areas below are where we see auditors focus, and where a little structure goes a long way.</p>
+  <p>What they find is rarely dramatic. An accounts payable clerk who can also set up vendors. A property manager who left eighteen months ago but still has an active login. A "temporary" administrator role granted during a migration weekend and never removed. Well-maintained Yardi user security can prevent every one of these. The gaps open when access is granted quickly and reviewed slowly, or not at all. The five areas below are where access testing typically focuses, and where a little structure goes a long way.</p>
 
   <div class="article-rule reveal"></div>
 
@@ -222,7 +222,7 @@
     <div class="rule"></div>
   </div>
 
-  <p class="reveal">These are the areas we review first when a client asks us to prepare their Yardi environment for an audit.</p>
+  <p class="reveal">These are good places to start when preparing a Yardi environment for an audit.</p>
 
   <div class="sign-card reveal">
     <span class="sign-number">01</span>
@@ -236,8 +236,8 @@
     <span class="sign-number">02</span>
     <div class="sign-label">Segregation of duties</div>
     <h2 class="sign-title">Make sure no one person can complete a payment from start to finish</h2>
-    <p class="sign-body">Segregation of duties is the control auditors care about most, because it is the one that stops fraud rather than just detecting it. The principle is simple: the person who creates a vendor should not be the person who approves an invoice to that vendor, and neither of them should be the person who releases the payment. The same logic applies to receivables, where the person who posts receipts should not also be able to write off balances or adjust charges without review.</p>
-    <p class="sign-body">Voyager supports this well. Approval workflows route invoices and purchase orders to the right approvers based on amount and property, and role security keeps vendor setup, invoice entry and payment processing in separate hands. Smaller teams sometimes cannot split every duty across different people. That is acceptable to most auditors, as long as there is a compensating control: a regular review of new vendors, changed bank details and manual payments by someone outside the process, with evidence that it happened.</p>
+    <p class="sign-body">Segregation of duties is one of the controls auditors look at most closely, because it helps prevent fraud rather than only detecting it. The principle is simple: the person who creates a vendor should not be the person who approves an invoice to that vendor, and neither of them should be the person who releases the payment. The same logic applies to receivables, where the person who posts receipts should not also be able to write off balances or adjust charges without review.</p>
+    <p class="sign-body">Use the approval workflows and user security in your Yardi setup to keep vendor setup, invoice entry and payment processing in separate hands, and check that approval limits match your delegation of authority. Smaller teams sometimes cannot split every duty across different people. The usual answer is a compensating control: a regular review of new vendors, changed bank details and manual payments by someone outside the process, with evidence that it happened. Agree the approach with your auditor before fieldwork rather than during it.</p>
   </div>
 
   <div class="pull-quote reveal">
@@ -250,7 +250,7 @@
     <span class="sign-number">03</span>
     <div class="sign-label">Leavers and movers</div>
     <h2 class="sign-title">Remove access on the last day, and adjust it on the first day of a new role</h2>
-    <p class="sign-body">Active accounts for people who have left are the single most common access finding we see. The cause is almost always a process gap rather than a system one: HR knows the leaving date, IT disables the network login, and nobody tells the Yardi administrator. Because Voyager is often reached through its own sign-in, a disabled network account does not always mean a disabled Yardi account.</p>
+    <p class="sign-body">Active accounts for people who have left are a common finding in any access review. The cause is usually a process gap rather than a system one: HR knows the leaving date, IT disables the network login, and nobody tells the Yardi administrator. Check whether your Yardi sign-in is connected to your network directory through single sign-on. If it is not, disabling a network account does not end Yardi access, and the Yardi account has to be disabled separately.</p>
     <p class="sign-body">Tie Yardi into the leaver checklist so access is ended on the last working day, and keep the record of when it was done. Movers need the same discipline. A leasing agent promoted to property manager should lose leasing permissions they no longer need, not simply gain new ones on top. Shared and generic accounts deserve particular attention: if a login cannot be traced to one named person, an auditor cannot rely on anything it posted.</p>
   </div>
 
@@ -259,15 +259,15 @@
     <div class="sign-label">Privileged access</div>
     <h2 class="sign-title">Keep administrator rights to a short list, and check what they were used for</h2>
     <p class="sign-body">Administrator and superuser rights are necessary, and they are also the access auditors scrutinize hardest, because they can change security itself. Keep the list short and named. Consultants and support partners who need elevated access for a project should have it for that project, with an end date, rather than permanently.</p>
-    <p class="sign-body">Period controls belong in the same conversation. As we covered in our <a href="yardi-month-end-close.html">month-end close checklist</a>, Voyager's posting privileges decide how many past and future periods each user can post into, and who can close or reopen a month. Only the people who own the close should be able to reopen it, and any reopening should leave a trail that the controller reviews.</p>
+    <p class="sign-body">Period controls belong in the same conversation. As part of the same review, and alongside our <a href="yardi-month-end-close.html">month-end close checklist</a>, confirm which users can post into past and future periods, and who can close or reopen a month. Only the people who own the close should be able to reopen it, and any reopening should leave a trail that the controller reviews.</p>
   </div>
 
   <div class="sign-card reveal">
     <span class="sign-number">05</span>
     <div class="sign-label">Recertification</div>
     <h2 class="sign-title">Review access on a schedule, and keep the evidence</h2>
-    <p class="sign-body">A user access review is the control that ties the other four together. At least once a year, and quarterly for finance and administrator roles, export the list of active Yardi users with their roles and property access, and send each manager the list of their own people. The manager confirms each line or marks it for change. The administrator makes the changes and records that they were made.</p>
-    <p class="sign-body">The evidence matters as much as the review itself. An auditor will ask to see the extract, the manager's sign-off and proof that the requested changes were applied. Keep all three together, dated, in a place the finance team can find next year. Property-level access is worth checking at the same time: a property manager who moved portfolios should no longer see the buildings they used to run.</p>
+    <p class="sign-body">A user access review is the control that ties the other four together. At least once a year, and quarterly for finance and administrator roles, produce a list of active Yardi users with their roles and property access, and send each manager the list of their own people. The manager confirms each line or marks it for change. The administrator makes the changes and records that they were made.</p>
+    <p class="sign-body">The evidence matters as much as the review itself. An auditor will ask to see the extract, the manager's sign-off and proof that the requested changes were applied. Keep all three together, dated, in a place the finance team can find next year. Your Yardi administrator or support partner can confirm the best report or extract for your setup. If access is restricted by property, check that at the same time: a property manager who moved portfolios should no longer see the buildings they used to run.</p>
   </div>
 
   <div class="article-rule reveal"></div>
@@ -289,17 +289,17 @@
     <li>Shared and generic logins are disabled or justified in writing</li>
     <li>Administrator rights are limited to a short named list, with end dates for project access</li>
     <li>Only close owners can post to prior periods or reopen a closed month</li>
-    <li>Property-level access reflects each user's current portfolio</li>
+    <li>Where access is restricted by property, it reflects each user's current portfolio</li>
     <li>The latest access review has an extract, manager sign-offs and proof of changes, filed together</li>
   </ul>
 
   <div class="callout reveal">
     <div class="callout-head">
       <span class="callout-head-l">Quick reference</span>
-      <span class="callout-head-r">A yearly access control calendar</span>
+      <span class="callout-head-r">A suggested access control calendar</span>
     </div>
     <div class="callout-body">
-      <h3>A sample cadence for a mid-sized property finance team</h3>
+      <h3>A starting point to adapt with your auditor</h3>
       <div class="ci"><span><strong>Every leaver:</strong> Yardi access removed on the last working day, recorded on the HR leaver checklist.</span></div>
       <div class="ci"><span><strong>Every mover:</strong> old role removed and new role assigned on the first day of the new job.</span></div>
       <div class="ci"><span><strong>Monthly:</strong> controller reviews new vendors, vendor bank detail changes and manual payments.</span></div>
@@ -315,7 +315,7 @@
     <div class="rule"></div>
   </div>
 
-  <p class="reveal">The teams that pass access testing without findings are not the ones with the most complicated security. They have a short list of roles, a leaver process that includes Yardi, approval workflows that keep payment duties apart, and a review that happens on the same date every year. Voyager already holds every control they need. The work is in using those controls consistently and keeping proof that they were used.</p>
+  <p class="reveal">The teams that pass access testing without findings are not the ones with the most complicated security. They have a short list of roles, a leaver process that includes Yardi, approval workflows that keep payment duties apart, and a review that happens on the same date every year. The work is less about configuration and more about using the controls consistently and keeping proof that they were used.</p>
 
   <p class="reveal">That consistency is also where a good support partner earns its keep. Routine user changes, role adjustments and review extracts are exactly the kind of requests a <a href="yardi-helpdesk-support.html">Yardi helpdesk</a> should handle quickly and document properly, so the evidence builds itself through the year.</p>
 
